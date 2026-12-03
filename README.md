@@ -28,6 +28,11 @@ A two-stage recommender: the IMDb catalogue is grouped with K-Means, Agglomerati
 `Python` `scikit-learn` `FastAPI` `Flutter`
 [Repository →](https://github.com/starvibritannia/movie-recommendation-machinelearning)
 
+**IoTRack — lab visit and equipment loan system** *(team project)*
+A Laravel 11 system for an IoT laboratory: QR-code tap in / tap out with NIM validation, equipment loans with row-level locking so stock cannot race, an admin dashboard with usage charts, and CSV export. Built together with [@izerhaf7](https://github.com/izerhaf7) — I wrote the first working version and kept working on the visit and loan flow.
+`Laravel` `PHP` `MySQL` `Blade` `Tailwind CSS`
+[Repository →](https://github.com/izerhaf7/IoTRack)
+
 ### Tech stack
 
 <img alt="Flutter, Dart, Python, FastAPI, scikit-learn, TensorFlow, Firebase, C++, Arduino, Laravel, PHP, JavaScript, HTML, CSS, MySQL, Git" src="https://skillicons.dev/icons?i=flutter,dart,py,fastapi,sklearn,tensorflow,firebase,cpp,arduino,laravel,php,js,html,css,mysql,git&perline=8" />
