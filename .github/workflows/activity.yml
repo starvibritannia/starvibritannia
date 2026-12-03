@@ -1,0 +1,47 @@
+name: Update profile activity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/activity.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '21 3 * * *'
+
+concurrency:
+  group: profile-activity-${{ github.ref }}
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create the output directory
+        run: mkdir -p assets
+
+      - name: Generate GitHub statistics
+        uses: cicirello/user-statistician@v1
+        with:
+          image-file: assets/github-stats.svg
+          custom-title: Syah Fauza Bintang Prawira - GitHub Stats
+          colors: dark-dimmed
+          locale: en
+          hide-keys: general, private
+          max-languages: 6
+          commit-and-push: 'false'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Publish updated activity image
+        run: |
+          git add -- assets/github-stats.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update GitHub profile activity'
+          git push
